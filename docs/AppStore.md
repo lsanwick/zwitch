@@ -92,8 +92,9 @@ Connect:
 
 - 6.9" iPhone, 1320 × 2868 (iPhone 16 Pro Max simulator). App Store
   Connect scales these down for smaller iPhones.
-- 13" iPad, 2064 × 2752 (iPad Pro 13-inch simulator). Needed because the
-  app runs on iPad (`TARGETED_DEVICE_FAMILY = 1,2`).
 
-3 to 5 each is plenty: Devices list, a plug's detail screen, Groups, a
+The app is iPhone only (`TARGETED_DEVICE_FAMILY = 1`), so no iPad
+screenshots are needed. iPads can still run it in iPhone mode.
+
+3 to 5 is plenty: Devices list, a plug's detail screen, Groups, a
 schedule.

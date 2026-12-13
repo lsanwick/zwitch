@@ -2,7 +2,7 @@
 
 Last updated: 12 December 2026
 
-Zwitch is an iPhone and iPad app that controls Zuli Smartplugs over
+Zwitch is an iPhone app that controls Zuli Smartplugs over
 Bluetooth. It is built so that your data stays on your device.
 
 ## What Zwitch collects
