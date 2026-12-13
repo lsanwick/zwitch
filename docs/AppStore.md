@@ -87,14 +87,12 @@ artwork; the plug's Bluetooth protocol was worked out independently.
 
 ## Screenshots
 
-Take them in Demo Mode (launch with `-demoPlugs`) and upload to App Store
-Connect:
+`docs/screenshots/iphone-6.9/` has four, taken in Demo Mode on the
+iPhone 16 Pro Max simulator: Devices, Groups, a plug, its schedules. Upload
+them in that order. To retake, launch with `-demoPlugs`.
 
 - 6.9" iPhone, 1320 × 2868 (iPhone 16 Pro Max simulator). App Store
   Connect scales these down for smaller iPhones.
 
 The app is iPhone only (`TARGETED_DEVICE_FAMILY = 1`), so no iPad
 screenshots are needed. iPads can still run it in iPhone mode.
-
-3 to 5 is plenty: Devices list, a plug's detail screen, Groups, a
-schedule.
