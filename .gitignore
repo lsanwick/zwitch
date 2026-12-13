@@ -1,7 +1,7 @@
-# Xcode
+.DS_Store
 xcuserdata/
 DerivedData/
-*.xcresult
-
-# SwiftPM build artifacts
 .build/
+.swiftpm/
+*.xcuserstate
+*.xcresult

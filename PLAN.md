@@ -1,12 +1,12 @@
 # iOS App Plan — Zuli Smartplug direct from the phone
 
-Status: **Phases 0–2 done** (protocol port `ios/ZuliKit`, BLE session
-`ios/ZuliKitBLE`, SwiftUI app `ios/ZuliiOS` with always-on multi-plug
+Status: **Phases 0–2 done** (protocol port `ZuliKit`, BLE session
+`ZuliKitBLE`, SwiftUI app `ZuliiOS` with always-on multi-plug
 links). Builds and runs in the simulator; needs another test on a real plug
 after the 2026-12-12 connection fixes (see §3, "iOS connection pitfalls").
 Everything below assumes the reverse-engineered protocol in
-[`.wiki/BLE-Protocol.md`](../.wiki/BLE-Protocol.md) and the Go reference
-implementation in [`zuli/`](../zuli) — the iOS work is a *port*, not new
+[`docs/BLE-Protocol.md`](docs/BLE-Protocol.md) and the Go reference
+implementation in [`zuli/` in zuli-go](https://github.com/lsanwick/zuli-go/tree/main/zuli) — the iOS work is a *port*, not new
 reverse engineering.
 
 ## 1. Goal
@@ -25,8 +25,8 @@ Three layers, mirroring the Go repo's separation:
 
 | Layer | Go counterpart | iOS form |
 |---|---|---|
-| **Protocol & models** | `zuli/` package | `ios/ZuliKit` — SPM library, Foundation-only, 100% unit-testable off-device (done in Phase 0) |
-| **BLE session** | `internal/hub` + `zuli/device.go` | `ios/ZuliKitBLE` — SPM library wrapping CoreBluetooth (Phase 1) |
+| **Protocol & models** | `zuli/` package | `ZuliKit` — SPM library, Foundation-only, 100% unit-testable off-device (done in Phase 0) |
+| **BLE session** | `internal/hub` + `zuli/device.go` | `ZuliKitBLE` — SPM library wrapping CoreBluetooth (Phase 1) |
 | **App UI** | `cmd/zuliserver` web UI | SwiftUI app target (Phase 2) |
 
 Why keep ZuliKit free of CoreBluetooth: it can be developed and tested with
@@ -37,7 +37,7 @@ command-exchange semantics the Go code has.
 ### Proposed repo layout
 
 ```
-ios/
+zwitch/
   PLAN.md            ← this file
   ZuliKit/           ← SPM: protocol codec + models (Phase 0, done)
   ZuliKitBLE/        ← SPM: CoreBluetooth scanner/session (Phase 1)
@@ -47,7 +47,7 @@ ios/
 ## 3. Protocol essentials (the port contract)
 
 All facts verified against the Go implementation and on-device probing; see
-`.wiki/BLE-Protocol.md` for the full write-up.
+`docs/BLE-Protocol.md` for the full write-up.
 
 - **GATT**: service `ffffff00-bb13-4e77-8160-18552daf06e1` (from a full
   GATT dump, `probe_results/20261208-233658-gatt`; the `aca2bce0-…` value in
@@ -122,7 +122,7 @@ All facts verified against the Go implementation and on-device probing; see
 ## 5. Phases & milestones
 
 ### Phase 0 — Protocol port ✅ (this commit)
-- `ios/ZuliKit`: UUIDs, opcodes, status codes, packet builders, response
+- `ZuliKit`: UUIDs, opcodes, status codes, packet builders, response
   parsers, `ScheduleRecord`, `ClockTime`, power reading, advertisement
   decoding model — 1:1 port of the Go `zuli` package's non-BLE surface.
 - Unit tests port the Go test vectors (`zuli/protocol_test.go`,
@@ -188,7 +188,7 @@ Original scope:
 | Plug loses schedules/clock on power loss | Automation breaks after outage | Port of `Sync` runs on every connect (idempotent reconcile) |
 | Only one BLE connection at a time | Server + app can fight over the plug | Same rule as Go tooling: never run two clients; app shows a warning if server is running |
 | Response timing (async pipe fill) | Flaky reads | Poll-read loop identical to Go (25 ms / 2 s); retry command once on timeout |
-| No full Xcode on dev machine | Can't build app/SDK targets; CLT SwiftPM is broken too | Install Xcode; meanwhile verify ZuliKit via `ios/ZuliKit/scripts/verify.sh` |
+| No full Xcode on dev machine | Can't build app/SDK targets; CLT SwiftPM is broken too | Install Xcode; meanwhile verify ZuliKit via `ZuliKit/scripts/verify.sh` |
 
 ## 7. Testing strategy
 
@@ -203,8 +203,8 @@ Original scope:
 
 ## 8. Dev loop
 
-- Protocol/models: `cd ios/ZuliKit && swift test` once Xcode (or a healthy
+- Protocol/models: `cd ZuliKit && swift test` once Xcode (or a healthy
   CLT) is installed. On this machine (broken CLT SwiftPM) use
-  `ios/ZuliKit/scripts/verify.sh` — same vectors, plain `swiftc`.
+  `ZuliKit/scripts/verify.sh` — same vectors, plain `swiftc`.
 - App/BLE layers: requires full Xcode (`xcodebuild`); build & run on a
   physical iOS device (the simulator has no CoreBluetooth).
