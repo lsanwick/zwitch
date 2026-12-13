@@ -87,8 +87,8 @@ artwork; the plug's Bluetooth protocol was worked out independently.
 
 ## Screenshots
 
-`docs/screenshots/iphone-6.9/` has four, taken in Demo Mode on the
-iPhone 16 Pro Max simulator: Devices, Groups, a plug, its schedules. Upload
+`docs/screenshots/iphone-6.9/` has five, taken in Demo Mode on the
+iPhone 16 Pro Max simulator: Devices, Groups, a group, a plug, its schedules. Upload
 them in that order. To retake, launch with `-demoPlugs`.
 
 - 6.9" iPhone, 1320 × 2868 (iPhone 16 Pro Max simulator). App Store
