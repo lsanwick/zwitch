@@ -50,6 +50,7 @@ struct AboutView: View {
                 link("Source code", "chevron.left.forwardslash.chevron.right", Self.repo)
                 link("Bluetooth protocol notes", "doc.text", Self.repo + "/blob/main/docs/BLE-Protocol.md")
                 link("Report a problem", "exclamationmark.bubble", Self.repo + "/issues")
+                link("Privacy policy", "hand.raised", Self.repo + "/blob/main/PRIVACY.md")
                 link("zuli-go: Go library, CLI and server", "server.rack", "https://github.com/lsanwick/zuli-go")
             } header: {
                 Text("Open source")
