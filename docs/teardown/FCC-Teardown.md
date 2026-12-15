@@ -19,8 +19,12 @@ DCTDecode JPEGs cleanly):
 
 ## What the photos show
 
-- PCB silkscreen: **"Smartplug PUT v1.0.0"**, **"ZULI 94V-0 E225438 KB-84"**
-  (FR-4, UL).
+- Two boards, modular: the main logic board is silkscreened
+  **"Smartplug PUT v1.0.0"** / **"ZULI 94V-0 E225438 KB-84"** (FR-4, UL);
+  a smaller power/metering board (**"Zuli Smartplug PUT v1.0.2"**) carries
+  the relay (HONGFA **HF3FA**, 10 A 250 VAC) and bulk caps, joined to the
+  logic board by a wire harness with white JST connectors. So the boards
+  can be separated without desoldering anything once the case is open.
 - Two identical-looking QFN packages (48-pin class), marked (as read from
   the low-res photos — *verify on the real board*):
 
